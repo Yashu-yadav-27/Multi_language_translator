@@ -1,0 +1,14 @@
+services:
+  translator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multimodal-language-translator
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    volumes:
+      - translator_uploads:/app/static
+
+volumes:
+  translator_uploads:
