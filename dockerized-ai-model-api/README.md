@@ -63,3 +63,30 @@ Requires Python 3.11 or newer.
 
 ## Production improvements
 This is a learning project using the public Iris dataset, not a production decision system. For production, add authentication, logging, monitoring, model versioning, and resource limits. The Docker image trains and stores the model during its build.
+
+
+## CI/CD with GitHub Actions and Docker Hub
+
+The workflow at `.github/workflows/docker-ai-api.yml` runs when files in this project change:
+
+1. Installs Python dependencies.
+2. Trains the Iris model.
+3. Runs the API tests.
+4. Builds the Docker image after tests pass.
+5. Publishes the image to Docker Hub on pushes to `master`, if Docker Hub credentials are configured.
+
+### Enable Docker Hub publishing
+
+1. Create a Docker Hub account and a personal access token in Docker Hub.
+2. Open this GitHub repository's **Settings → Secrets and variables → Actions**.
+3. Add these repository secrets:
+   - `DOCKERHUB_USERNAME`: your Docker Hub username.
+   - `DOCKERHUB_TOKEN`: your Docker Hub access token (not your account password).
+4. Push a change to the `dockerized-ai-model-api/` folder on `master`.
+
+After the workflow succeeds, the image is published as:
+
+- `YOUR_DOCKERHUB_USERNAME/dockerized-ai-model-api:latest`
+- `YOUR_DOCKERHUB_USERNAME/dockerized-ai-model-api:COMMIT_SHA`
+
+Without these secrets, GitHub Actions still runs tests and builds the image, but skips publishing. Never commit Docker Hub credentials to source code.
